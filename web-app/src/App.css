@@ -1,2 +1,16 @@
 .page-title { margin: 26px 0 12px; }
 .notice { margin: 16px 0; color: #47576a; }
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.toolbar a, .details a { color: #2057c5; }
+.toolbar input { padding: 6px; border: 1px solid #aebccd; border-radius: 6px; }
+.details {
+  background: white;
+  border: 1px solid #cfdae6;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 22px;
+}
+.details p { margin: 10px 0; }
+.details div { text-align: left; padding-left: 0; }
+.details strong { color: inherit; }
+[role="alert"] button { margin-top: 12px; }

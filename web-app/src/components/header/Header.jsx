@@ -1,6 +1,7 @@
+import { Link, NavLink } from 'react-router-dom'
 import styles from './Header.module.css'
 
-export default function Header({ queue, setQueue, count }) {
+export default function Header({ day, count, queue }) {
   return (
     <header className={styles.header}>
       <div>
@@ -8,8 +9,8 @@ export default function Header({ queue, setQueue, count }) {
         <p>Сближения астероидов с Землёй</p>
       </div>
       <nav>
-        <button aria-current={!queue ? "page" : undefined} onClick={() => setQueue(false)}>Астероиды</button>
-        <button aria-current={queue ? "page" : undefined} onClick={() => setQueue(true)}>Уничтожение ({count})</button>
+        <Link to={'/day/' + day} aria-current={queue ? undefined : 'page'}>Астероиды</Link>
+        <NavLink to="/queue" state={{ day }}>Уничтожение ({count})</NavLink>
       </nav>
     </header>
   )
