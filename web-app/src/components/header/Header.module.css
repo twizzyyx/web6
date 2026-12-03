@@ -1,0 +1,25 @@
+.header, .header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.header {
+  justify-content: space-between;
+  padding: 24px 0;
+  border-bottom: 1px solid #c8d2df;
+}
+.header strong { font-size: 29px; letter-spacing: 1px; }
+.header p { font-size: 15px; color: #53657a; }
+.header nav a, .header nav button, .header nav span {
+  background: none;
+  padding: 0;
+  color: #2057c5;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.header nav [aria-current="page"] {
+  color: #14263e;
+  font-weight: bold;
+  text-decoration: none;
+}
