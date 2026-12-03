@@ -1,0 +1,6 @@
+[
+  { "id": "a", "name": "2024 AB", "date": "2026-12-03", "distance": 1250000, "size": 52, "speed": 9.3, "dangerous": false },
+  { "id": "b", "name": "2021 KT", "date": "2026-12-03", "distance": 4800000, "size": 320, "speed": 17.1, "dangerous": true },
+  { "id": "c", "name": "2019 MN", "date": "2026-12-04", "distance": 2100000, "size": 96, "speed": 12.6, "dangerous": false },
+  { "id": "d", "name": "2020 DF", "date": "2026-12-04", "distance": 950000, "size": 185, "speed": 13.5, "dangerous": true }
+]
