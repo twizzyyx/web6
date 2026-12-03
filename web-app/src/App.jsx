@@ -16,33 +16,20 @@ function Catalog() {
   const day = match?.params.day || location.state?.day || today
   const [onlyDangerous, setOnlyDangerous] = useState(false)
   const [lunar, setLunar] = useState(false)
-  const [selected, setSelected] = useState([])
-
-  function toggle(item) {
-    if (selected.some(saved => saved.id === item.id)) {
-      setSelected(selected.filter(saved => saved.id !== item.id))
-    } else {
-      setSelected([...selected, item])
-    }
-  }
-
   const filters = <AsteroidFilters onlyDangerous={onlyDangerous} setOnlyDangerous={setOnlyDangerous}
     lunar={lunar} setLunar={setLunar} />
 
   return (
     <>
-      <Header day={day} count={selected.length} queue={!!queue} />
+      <Header day={day} queue={!!queue} />
       <main>
         <Routes>
           <Route path="/" element={<Navigate to={'/day/' + today} replace />} />
           <Route path="/day/:day/:id?" element={
             <AsteroidsPage key={day} day={day} id={match?.params.id} today={today}
-              filters={filters} onlyDangerous={onlyDangerous} lunar={lunar}
-              selected={selected} onToggle={toggle} />
+              filters={filters} onlyDangerous={onlyDangerous} lunar={lunar} />
           } />
-          <Route path="/queue" element={
-            <QueuePage selected={selected} lunar={lunar} onToggle={toggle} />
-          } />
+          <Route path="/queue" element={<QueuePage lunar={lunar} />} />
           <Route path="*" element={<p>Страница не найдена. <Link to="/">К списку</Link></p>} />
         </Routes>
       </main>

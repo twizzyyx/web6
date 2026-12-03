@@ -4,7 +4,7 @@ import { getAsteroids } from '../api/asteroids'
 import AsteroidPage from './AsteroidPage'
 import AsteroidsList from '../components/asteroids-list/AsteroidsList'
 
-export default function AsteroidsPage({ day, id, today, filters, onlyDangerous, ...listProps }) {
+export default function AsteroidsPage({ day, id, today, filters, onlyDangerous, lunar }) {
   const navigate = useNavigate()
   const [items, setItems] = useState(null)
   const [error, setError] = useState('')
@@ -31,7 +31,7 @@ export default function AsteroidsPage({ day, id, today, filters, onlyDangerous, 
   }
 
   if (id && items) {
-    return <AsteroidPage item={items.find(item => item.id === id)} day={day} {...listProps} />
+    return <AsteroidPage item={items.find(item => item.id === id)} day={day} lunar={lunar} />
   }
 
   return (
@@ -56,7 +56,7 @@ export default function AsteroidsPage({ day, id, today, filters, onlyDangerous, 
       {items && (
         <>
           {filters}
-          <AsteroidsList items={items.filter(item => !onlyDangerous || item.dangerous)} {...listProps} />
+          <AsteroidsList items={items.filter(item => !onlyDangerous || item.dangerous)} lunar={lunar} />
         </>
       )}
     </>

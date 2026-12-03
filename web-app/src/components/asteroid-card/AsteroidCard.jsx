@@ -4,7 +4,7 @@ import AsteroidData from './AsteroidData'
 import AsteroidAction from './AsteroidAction'
 import styles from './AsteroidCard.module.css'
 
-export default function AsteroidCard({ asteroid, lunar, selected, onToggle }) {
+export default function AsteroidCard({ asteroid, lunar }) {
   const { name, date, distance, size, dangerous } = asteroid
   const day = asteroid.demo ? 'demo' : date
   const link = <Link to={'/day/' + day + '/' + asteroid.id}>{name}</Link>
@@ -15,7 +15,7 @@ export default function AsteroidCard({ asteroid, lunar, selected, onToggle }) {
         <img className={size < 100 ? styles.rock + ' ' + styles.small : styles.rock} src="/asteroid.svg" alt="" />
       </div>
       <AsteroidData name={link} date={formatDate(date)} distance={formatDistance(distance, lunar)} size={size} />
-      <AsteroidAction dangerous={dangerous} selected={selected} onToggle={onToggle} />
+      <AsteroidAction asteroid={asteroid} />
     </article>
   )
 }
