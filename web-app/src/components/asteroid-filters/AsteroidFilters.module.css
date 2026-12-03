@@ -1,0 +1,20 @@
+.filters {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+.filters input { margin: 0 5px 0 0; width: 16px; height: 16px; vertical-align: middle; }
+.filters button {
+  background: none;
+  color: #2057c5;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.filters button[aria-pressed="true"] {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: none;
+}
